@@ -1,0 +1,24 @@
+sequenceDiagram
+    participant User
+    participant Browser (UI)
+    participant JavaScript (code)
+    participant Server
+
+    User->>Browser (UI): Types note and clicks "Save"
+    
+    activate JavaScript
+    Note over JavaScript: event.preventDefault() stops page reload
+    Note over JavaScript: New note added to local 'notes' array
+    Note over JavaScript: UI rerendered immediately (Redraw)
+    
+    JavaScript->>Server: POST https://studies.cs.helsinki.fi/exampleapp/new_note_spa
+    Note right of JavaScript: JSON: { "content": "text", "date": "2026-..." }
+    Note right of JavaScript: Content-Type: application/json
+    
+    activate Server
+    Note right of Server: Server saves note to memory/DB
+    Server-->>JavaScript: 201 Created
+    deactivate Server
+    
+    Note over JavaScript: (Optional) Handle success/error response
+    deactivate JavaScript
